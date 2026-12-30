@@ -35,9 +35,18 @@ function v_neg(v)     return v_scale(v, -1) end
 
 function v_dot(a,b)    return a.x*b.x+a.y*b.y end
 function v_magsq(v)    return v_dot(v,v) end
-function v_mag(v)      return sqrt(v_magsq(v)) end
 function v_distsq(a,b) return v_magsq(v_sub(b,a)) end
-function v_dist(a,b)   return sqrt(v_distsq(a,b)) end
+function v_dist(a,b)   return v_mag(v_sub(b,a)) end
+
+function v_mag(v)
+	local m=max(abs(v.x),abs(v.y))
+	if m>64 do
+		local s=m/64
+		return sqrt(v_magsq(v_div(v,s)))*s
+	end
+	return sqrt(v_magsq(v))
+end
+
 function v_norm(v)     return v_div(v,v_mag(v)) end
 function v_perp(v)     return vector(v.y, -v.x) end
 function v_dir(a,b)    return v_norm(v_sub(b,a)) end
